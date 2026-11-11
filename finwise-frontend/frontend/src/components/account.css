@@ -1,0 +1,134 @@
+.section-g { padding-bottom: 64px; }
+.g-grid { display: grid; align-items: start; gap: 24px; min-width: 0; }
+.g-profile-grid { grid-template-columns: minmax(0, 792fr) minmax(240px, 320fr); }
+.g-settings-grid { grid-template-columns: minmax(0, 772fr) minmax(240px, 340fr); }
+.g-main-stack { gap: 24px; }
+.g-title { gap: 8px; }
+.section-g .g-title-small { font-size: 15px; line-height: 22px; }
+.g-title .bank-badge { font-weight: 500; white-space: nowrap; }
+.g-start { justify-self: start; }
+.g-error { align-items: flex-start; }
+.g-notice { color: var(--income-fg); font-size: 13px; line-height: 20px; }
+.g-text-button { border: 0; background: none; padding: 0; text-align: left; }
+.g-text-button:disabled { opacity: .55; cursor: default; }
+.shell-user-menu { position: relative; z-index: 8; }
+.shell-user-menu summary { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text-primary); font-size: 14px; font-weight: 500; list-style: none; }
+.shell-user-menu summary::-webkit-details-marker { display: none; }
+.shell-user-menu .bank-menu { top: calc(100% + 8px); right: 0; }
+.shell-avatar { width: 36px; height: 36px; display: inline-grid; place-items: center; flex: none; overflow: hidden;
+    border-radius: 50%; background: var(--brand-subtle); color: var(--brand-text); font-size: 13px; font-weight: 500; }
+.shell-avatar > img { width: 100%; height: 100%; object-fit: cover; }
+.g-avatar { width: 48px; height: 48px; font-weight: 600; font-size: 14px; }
+
+.g-profile-summary, .g-profile-form, .g-security-card, .g-settings-card { padding: 28px; }
+.g-profile-summary > .bank-inline { gap: 20px; min-width: 0; }
+.g-profile-summary > .bank-inline div { min-width: 0; overflow-wrap: anywhere; }
+.g-profile-summary .bank-button { flex: none; }
+.g-profile-summary .bank-copy, .g-config-copy { font-size: 13px; line-height: 20px; }
+.g-profile-form { display: grid; gap: 20px; }
+.g-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; align-items: start; }
+.g-field { min-width: 0; display: grid; gap: 6px; font-size: 13px; line-height: 20px; color: var(--text-primary); }
+.g-field-wide { grid-column: 1 / -1; }
+.g-field :is(input,select), .g-sync select {
+    width: 100%; min-width: 0; min-height: 40px; padding: 8px 12px; border: 1px solid var(--border-strong);
+    background: var(--bg-surface); border-radius: 6px; color: inherit; font: inherit; font-size: 14px;
+}
+.g-field :is(input,select):focus-visible, .g-sync select:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: -1px; }
+.g-field input[readonly] { color: var(--disabled-fg); border-color: var(--border-default); background: var(--disabled-bg); }
+.g-input-icon { position: relative; min-width: 0; }
+.g-input-icon :is(input,select) { padding-right: 42px; }
+.g-input-icon select { appearance: none; }
+.g-input-icon > :is(button,.bank-icon) { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); }
+.g-input-icon > .bank-icon { pointer-events: none; }
+.g-input-icon > button { border: 0; padding: 0; background: transparent; cursor: pointer; }
+.g-input-icon > .g-password-toggle { display: grid; place-items: center; color: var(--text-primary); }
+.g-password-toggle > span { display: grid; }
+.g-date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0 0 0 auto; width: 40px; height: 100%; opacity: 0; cursor: pointer; }
+.g-date input:not(:focus)::-webkit-datetime-edit { color: transparent; }
+.g-date-value { position: absolute; top: 50%; left: 13px; transform: translateY(-50%); pointer-events: none; font-size: 14px; }
+.g-date input:focus + .g-date-value { visibility: hidden; }
+.g-form-actions { padding-top: 20px; border-top: 1px solid var(--border-default); }
+.g-form-actions .g-text-button { min-height: 40px; padding-inline: 16px; }
+.g-link-card { padding: 12px; }
+.g-menu-link { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 10px 8px; color: var(--text-primary); text-decoration: none;
+    font: inherit; font-size: 14px; font-weight: 500; text-align: left; background: transparent; border: 0; cursor: pointer; }
+.g-menu-link > span { flex: 1; }
+.g-link-card .g-menu-link + .g-menu-link { border-top: 1px solid var(--border-default); }
+.g-menu-link:hover { background: var(--disabled-bg); }
+.g-danger-card { padding: 20px; gap: 10px; }
+.g-danger-card .bank-copy { font-size: 13px; line-height: 20px; }
+.g-danger-link { color: var(--expense-fg); }
+
+.g-security-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.g-security-card { min-height: 548px; gap: 16px; }
+.g-password-strength { gap: 12px; }
+.g-strength { --strength: var(--income-fg); display: grid; gap: 6px; color: var(--strength); }
+.g-strength[data-level="1"] { --strength: var(--expense-fg); }
+.g-strength[data-level="2"] { --strength: var(--warning-fg); }
+.g-strength > div { display: flex; gap: 4px; }
+.g-strength i { flex: 1; height: 4px; border-radius: 2px; background: var(--border-default); }
+.g-strength i[data-filled="true"] { background: var(--strength); }
+.g-strength small { font-size: 12px; }
+.g-mfa-heading { gap: 12px; }
+.g-mfa-heading h2 { flex-wrap: wrap; }
+.g-mfa-heading p, .g-session-card header p { margin-top: 4px; font-size: 13px; line-height: 20px; }
+.g-mfa-method legend { padding-bottom: 14px; }
+.g-mfa-method:disabled .f-choice { cursor: default; }
+.g-mfa-setup, .g-backup { gap: 12px; font-size: 14px; }
+.g-qr-panel { display: flex; align-items: flex-start; gap: 18px; padding: 16px; background: var(--disabled-bg); border-radius: 8px; }
+.g-qr-panel strong { font-weight: 600; }
+.g-qr-panel .bank-copy { font-size: 13px; line-height: 20px; }
+.g-qr { width: 112px; height: 112px; border-radius: 6px; flex: none; background: #fff; image-rendering: pixelated; }
+.g-secret { display: inline-block; margin-top: 5px; overflow-wrap: anywhere; }
+.g-backup ul { margin: 0; padding: 12px; border-radius: 8px; list-style: none; background: var(--disabled-bg); display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; font-size: 13px; line-height: 20px; }
+.g-backup .g-text-button { font-weight: 500; font-size: 13px; }
+.g-session-card { overflow: hidden; padding: 0; }
+.g-session-card header { padding: 20px 24px 14px; flex-wrap: wrap; }
+.g-table-scroll { overflow-x: auto; }
+.g-session-card table { border-collapse: collapse; width: 100%; text-align: left; white-space: nowrap; font-size: 13px; line-height: 20px; }
+.g-session-card :is(th,td) { padding: 12px 16px; border-top: 1px solid var(--border-default); color: var(--text-secondary); }
+.g-session-card :is(th,td):first-child { padding-left: 20px; }
+.g-session-card :is(th,td):last-child { text-align: right; padding-right: 20px; }
+.g-session-card th { padding-block: 9px; background: var(--disabled-bg); font-size: 12px; font-weight: 500; }
+.g-session-card td:first-child { color: var(--text-primary); font-weight: 500; }
+.g-session-card .g-text-button { font-size: 13px; font-weight: 500; }
+.g-session-message { padding: 12px 20px; }
+
+.g-delete { width: min(100%, 640px); margin-inline: auto; display: grid; gap: 20px; }
+.g-delete-card { padding: 24px; display: grid; gap: 16px; }
+.g-danger-banner { min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+    background: var(--danger-surface); border-radius: 8px; font-size: 13px; line-height: 20px; }
+.g-delete-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.g-delete-card li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 20px; }
+.g-delete-form { gap: 20px; }
+.g-delete-confirm:disabled { color: var(--disabled-fg); background: var(--disabled-bg); border-color: var(--disabled-bg); opacity: 1; cursor: default; }
+
+.g-settings-card { display: grid; gap: 20px; }
+.g-setting-row { gap: 16px; }
+.g-setting-row > div:first-child { min-width: 0; }
+.g-setting-row > :last-child { flex-shrink: 0; }
+.g-setting-row + .g-setting-row { padding-top: 20px; border-top: 1px solid var(--border-default); }
+.g-setting-row strong { font-size: 14px; line-height: 22px; font-weight: 500; }
+.g-setting-row .bank-copy { font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }
+.g-language { flex-wrap: wrap; justify-content: end; gap: 16px; }
+.g-language button { min-height: 34px; padding: 6px 12px; }
+.g-settings-note { display: flex; align-items: flex-start; gap: 8px; }
+.g-settings-note a { color: inherit; text-decoration: none; }
+.g-settings-note a:hover { text-decoration: underline; }
+.g-sync select { font-weight: 600; cursor: pointer; }
+.g-about-card { gap: 14px; }
+.g-about-card .g-menu-link { width: 100%; }
+
+@media (max-width: 1010px) {
+    .g-grid { grid-template-columns: minmax(0, 1fr); }
+    .g-security-card { min-height: auto; }
+}
+@media (max-width: 610px) {
+    .g-profile-summary, .g-profile-form, .g-security-card, .g-settings-card, .g-delete-card { padding: 16px; }
+    .g-profile-summary, .g-setting-row { flex-wrap: wrap; }
+    .g-form-grid { grid-template-columns: minmax(0, 1fr); }
+    .g-language { justify-content: start; }
+    .g-qr-panel { flex-wrap: wrap; }
+    .g-session-card header { padding: 16px; }
+}

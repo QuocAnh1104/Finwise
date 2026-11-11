@@ -1,0 +1,21 @@
+# Môi trường phát triển trên máy cá nhân: H2 lưu ở ./data (không cần Docker), Plaid giả lập, dữ liệu mẫu.
+# Muốn dùng PostgreSQL + pgvector: chạy với profile "dev,postgres". KHÔNG dùng các giá trị này khi triển khai thật.
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/finwise-dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;AUTO_SERVER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me-0123456789}
+    cookie-secure: ${COOKIE_SECURE:false}
+  admin:
+    password: ${ADMIN_PASSWORD:Admin@2026}
+  seed:
+    demo: ${SEED_DEMO:true}
+
+logging:
+  level:
+    com.finwise: DEBUG

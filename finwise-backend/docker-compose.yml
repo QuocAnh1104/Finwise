@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: finwise-postgres
+    environment:
+      POSTGRES_DB: finwise
+      POSTGRES_USER: finwise
+      POSTGRES_PASSWORD: finwise
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

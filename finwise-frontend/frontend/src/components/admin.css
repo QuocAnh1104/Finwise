@@ -1,0 +1,244 @@
+.h-shell { display: flex; min-height: 100vh; background: var(--shell-bg); }
+.h-sidebar { width: 240px; height: 100vh; position: sticky; top: 0; flex: none; display: flex; flex-direction: column;
+    padding: 16px; background: var(--bg-surface); border-right: 1px solid var(--border-default); }
+.h-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; height: 40px; margin-bottom: 20px; }
+.h-brand strong { font-size: 15px; font-weight: 600; }
+.h-brand .bank-badge { background: var(--brand-subtle); color: var(--brand-text); }
+.h-logomark { width: 28px; height: 28px; display: flex; align-items: flex-end; gap: 2px; flex: none;
+    padding: 0 6px 7px; border-radius: 8px; background: var(--brand-primary); }
+.h-logomark i { width: 4px; height: 8px; background: white; border-radius: 2px; }
+.h-logomark i:nth-child(2) { height: 12px; }
+.h-logomark i:nth-child(3) { height: 16px; }
+.h-sidebar nav { display: grid; gap: 4px; }
+.h-sidebar a { display: flex; align-items: center; gap: 12px; color: var(--text-secondary); text-decoration: none;
+    min-height: 40px; padding: 0 12px; border-radius: 6px; font-size: 14px; font-weight: 500; }
+.h-sidebar a:hover { background: var(--disabled-bg); }
+.h-sidebar a.h-nav-active { background: var(--brand-subtle); color: var(--brand-text); font-weight: 600; }
+.h-sidebar .h-app-link { margin-top: auto; border-top: 1px solid var(--border-default); padding-top: 12px; min-height: 52px; border-radius: 0; }
+.h-content { flex: 1; min-width: 0; }
+.h-topbar { min-height: 64px; padding: 0 32px; display: flex; gap: 16px; justify-content: space-between; align-items: center;
+    background: var(--bg-surface); border-bottom: 1px solid var(--border-default); }
+.h-global-search { width: min(380px, 100%); min-width: 0; }
+.h-top-actions { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.h-top-rule { width: 1px; height: 24px; background: var(--border-default); }
+.h-notifications { position: relative; z-index: 7; }
+.h-notifications summary { list-style: none; }
+.h-notifications summary::-webkit-details-marker { display: none; }
+.h-notification-panel { position: absolute; top: calc(100% + 8px); right: 0; width: min(340px, calc(100vw - 32px));
+    padding: 16px; gap: 12px; box-shadow: 0 8px 20px #1817141f; }
+.h-notification-panel h2 { margin: 0; font-size: 15px; }
+.h-notification-panel :is(.h-load,.h-error) { padding: 0; }
+.h-notification-panel ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.h-notification-panel li { border-top: 1px solid var(--border-default); padding-top: 8px; }
+.h-notification-panel li strong { font-size: 13px; }
+.h-notification-panel .bank-copy { font-size: 13px; overflow-wrap: anywhere; }
+.h-admin-name { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.h-access { width: min(600px, calc(100% - 32px)); margin: 80px auto 0; }
+.section-h { padding: 32px 32px 64px; }
+.h-heading { min-height: 62px; flex-wrap: wrap; }
+.h-title { gap: 8px; }
+.section-h .h-title-small { font-size: 15px; line-height: 22px; }
+.h-grid { display: grid; gap: 24px; align-items: start; min-width: 0; }
+.h-start { justify-self: start; }
+.h-text-button { padding: 0; border: 0; background: transparent; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.h-text-button:hover { text-decoration: underline; }
+.h-positive { color: var(--income-fg, #17714a); }
+.h-negative { color: var(--expense-fg); }
+.h-error, .h-load { padding: 12px 20px; }
+.section-h > .h-error, .section-h > .h-load, .h-chart-card :is(.h-error,.h-load), .h-health :is(.h-error,.h-load) { padding: 0; }
+.h-export { position: relative; }
+.h-export .h-error { position: absolute; z-index: 4; top: 100%; right: 0; width: min(260px, 75vw); background: var(--bg-surface);
+    border: 1px solid var(--border-default); border-radius: 6px; margin-top: 8px; }
+.section-h .bank-badge--error, .h-user-dialog .bank-badge--error { background: var(--danger-surface); color: var(--expense-fg); }
+.section-h .bank-badge--info { background: var(--brand-subtle); color: var(--brand-text); }
+.h-field { display: grid; min-width: 0; gap: 6px; font-size: 13px; line-height: 20px; }
+.h-field :is(input,select,textarea) { width: 100%; min-width: 0; min-height: 40px; padding: 8px 12px; border: 1px solid var(--border-strong);
+    border-radius: 6px; background: var(--bg-surface); color: var(--text-primary); font: inherit; }
+.h-field textarea { resize: vertical; }
+.h-field :is(input,select,textarea):focus-visible { outline: 2px solid var(--brand-primary); outline-offset: -1px; }
+.h-chips { flex-wrap: wrap; gap: 10px; }
+.h-chips button { min-height: 34px; padding: 6px 12px; }
+.h-select { min-height: 40px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg-surface);
+    display: inline-flex; align-items: center; position: relative; max-width: 100%; }
+.h-select select { appearance: none; min-height: 38px; width: 100%; background: transparent; border: 0;
+    padding: 0 36px 0 16px; border-radius: inherit; color: var(--text-primary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.h-select select option { background: var(--bg-surface); color: var(--text-primary); }
+.h-select:has(.bank-icon:first-child) select:not(:first-child) { padding-left: 38px; }
+.h-select .bank-icon { position: absolute; pointer-events: none; }
+.h-select .bank-icon:first-child { left: 12px; }
+.h-select .bank-icon:last-child { right: 10px; }
+.h-table-card { padding: 0; overflow: hidden; }
+.h-card-head { min-height: 68px; padding: 20px 24px 14px; flex-wrap: wrap; }
+.h-card-head .bank-copy, .h-chart-heading .bank-copy, .h-conversations .bank-copy { font-size: 13px; line-height: 20px; }
+.h-table-scroll { overflow: auto; }
+.h-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; font-size: 13px; line-height: 20px; }
+.h-table :is(th,td) { padding: 12px 8px; border-bottom: 1px solid var(--border-default); }
+.h-table :is(th,td):first-child { padding-left: 20px; }
+.h-table :is(th,td):last-child { padding-right: 20px; }
+.h-table th { position: sticky; top: 0; z-index: 1; padding-block: 9px; background: var(--disabled-bg);
+    font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
+.h-table tr:last-child td { border-bottom: 0; }
+.h-table .bank-badge { display: inline-block; white-space: nowrap; }
+.h-row-actions { justify-content: flex-end; flex-wrap: nowrap; gap: 16px; white-space: nowrap; }
+.h-row-actions .bank-button { min-height: 32px; padding: 0 12px; font-size: 13px; font-weight: 500; }
+.h-pager { min-height: 62px; padding: 12px 20px; border-top: 1px solid var(--border-default);
+    font-size: 13px; color: var(--text-secondary); flex-wrap: wrap; gap: 10px; }
+.h-pager nav { gap: 6px; }
+.h-pager .bank-button { min-height: 32px; padding-inline: 12px; font-size: 13px; font-weight: 500; }
+.h-pager .bank-button:disabled { cursor: default; }
+.h-page-number { display: inline-flex; align-items: center; gap: 6px; }
+.h-page-number .bank-button, .h-ellipsis { min-width: 34px; min-height: 34px; padding-inline: 8px; border-radius: 999px; }
+.h-ellipsis { border: 1px solid var(--border-strong); display: inline-grid; place-items: center; }
+.h-pager button[aria-current="page"] { color: var(--brand-text); background: var(--brand-subtle); border-color: var(--brand-border); }
+
+.h-metrics, .h-rag-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.h-metrics { gap: 16px; }
+.h-metric { min-height: 126px; padding: 20px; display: grid; align-content: center; gap: 8px; min-width: 0; }
+.h-metric > span:first-child { font-size: 13px; line-height: 20px; color: var(--text-secondary); }
+.h-metric strong { font-size: 20px; line-height: 28px; overflow-wrap: anywhere; }
+.h-metric .bank-inline { gap: 4px; font-size: 13px; line-height: 20px; font-weight: 500; }
+.h-metric small { font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.h-overview-charts { grid-template-columns: minmax(0, 658fr) minmax(0, 454fr); }
+.h-overview-lower { grid-template-columns: minmax(0, 638fr) minmax(0, 474fr); align-items: stretch; }
+.h-chart-card { min-height: 340px; display: grid; align-content: start; gap: 24px; }
+.h-chart-card.h-conversations { min-height: 306px; }
+.h-chart-heading { flex-wrap: wrap; }
+.h-tabs { display: flex; flex-wrap: wrap; }
+.h-tabs button { min-width: 70px; min-height: 44px; border: 0; border-bottom: 2px solid transparent;
+    background: transparent; color: var(--text-secondary); font: inherit; font-size: 14px; cursor: pointer; }
+.h-tabs button[aria-pressed="true"] { color: var(--brand-text); border-color: var(--brand-text); font-weight: 600; }
+.h-line-chart { padding: 0 0 23px 38px; margin-right: -12px; }
+.h-line-plot { position: relative; height: 188px; }
+.h-line-plot svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.h-line-plot line { stroke: var(--border-default); vector-effect: non-scaling-stroke; }
+.h-line-plot polygon { fill: var(--brand-subtle); }
+.h-line-plot polyline { fill: none; stroke: var(--brand-primary); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.h-line-y { position: absolute; right: calc(100% + 16px); transform: translateY(-50%); font-size: 12px; color: var(--text-secondary); }
+.h-line-x { position: absolute; top: calc(100% + 6px); inset-inline: 0; display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+.h-line-marker { position: absolute; transform: translate(-50%, -50%); color: var(--brand-text); }
+.h-line-marker small { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); font-size: 12px; }
+.h-bar-chart { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; padding-top: 24px; }
+.h-bar-col { display: grid; justify-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); min-width: 0; }
+.h-bar-plot { width: min(28px, 100%); height: 130px; display: flex; align-items: flex-end; }
+.h-bar { position: relative; width: 100%; background: var(--border-strong); border-radius: 4px; min-height: 2px; }
+.h-bar-latest { background: var(--brand-primary); }
+.h-bar span { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); }
+.h-questions td:first-child { width: 52px; color: var(--text-secondary); }
+.h-questions :is(th,td):last-child { text-align: right; white-space: nowrap; }
+.h-health { min-height: 398px; display: grid; align-content: start; gap: 20px; }
+.h-health > .bank-between { flex-wrap: wrap; }
+.h-health dl { margin: 0; display: grid; gap: 20px; }
+.h-health-row { display: grid; gap: 6px; font-size: 13px; line-height: 20px; }
+.h-health-row dt, .h-health-row small { color: var(--text-secondary); }
+.h-health-row dd { margin: 0; }
+.h-health-track { height: 6px; border-radius: 8px; background: var(--border-default); overflow: hidden; }
+.h-health-track i { display: block; height: 100%; background: var(--income-fg, #17714a); }
+
+.h-table-search { width: min(360px, 100%); border: 1px solid var(--border-strong); background: var(--bg-surface); }
+.h-date-filter, .h-log-user-picker { position: relative; }
+.h-date-filter { margin-left: auto; }
+.h-date-filter summary, .h-log-user-picker summary { list-style: none; }
+.h-date-filter summary::-webkit-details-marker, .h-log-user-picker summary::-webkit-details-marker { display: none; }
+.h-date-popup { position: absolute; z-index: 5; top: calc(100% + 6px); right: 0; width: min(295px, 70vw); padding: 16px;
+    box-shadow: 0 6px 22px #18171424; }
+.h-filter-dot { width: 6px; height: 6px; background: var(--brand-primary); border-radius: 50%; }
+.h-users-scroll { max-height: 574px; }
+.h-users { min-width: 730px; }
+.h-users :is(th,td):first-child { width: 39%; }
+.h-users :is(th,td):nth-child(3), .h-users :is(th,td):last-child { text-align: right; }
+.h-users td { padding-block: 13px; }
+.h-user-avatar { width: 28px; height: 28px; font-size: 12px; }
+.h-user-avatar-large { width: 48px; height: 48px; font-size: 14px; }
+.h-user-name { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.h-user-name strong, .h-file strong { font-size: 14px; font-weight: 500; }
+.h-user-name small { color: var(--text-secondary); font-size: 13px; }
+.h-user-dialog { width: min(560px, calc(100% - 32px)); margin: min(13vh, 120px) auto auto; }
+.h-shell .bank-dialog { left: 0; }
+.h-user-dialog .bank-dialog-content { padding: 28px; gap: 20px; }
+.h-user-dialog header h2 { margin-bottom: 4px; }
+.h-user-dialog header .bank-actions { gap: 8px; }
+.h-user-details { margin: 0; display: grid; gap: 14px; font-size: 13px; line-height: 20px; }
+.h-user-details > div { display: grid; grid-template-columns: minmax(0, 185px) minmax(0, 1fr); gap: 15px; }
+.h-user-details dt { color: var(--text-secondary); }
+.h-user-details dd { margin: 0; overflow-wrap: anywhere; }
+
+.h-rag-metrics { padding: 0; overflow: hidden; }
+.h-rag-metrics .h-metric { padding: 24px; min-height: 130px; gap: 6px; }
+.h-rag-metrics .h-metric + .h-metric { border-left: 1px solid var(--border-default); }
+.h-rag-metrics strong { font-size: 28px; line-height: 36px; }
+.h-rag-tools { grid-template-columns: minmax(0, 712fr) minmax(0, 400fr); align-items: stretch; }
+.h-dropzone { min-height: 312px; border: 2px dashed var(--border-strong); display: grid; place-content: center;
+    justify-items: center; text-align: center; gap: 10px; }
+.h-dropzone .bank-bubble { margin-bottom: 4px; }
+.section-h .h-dropzone h2 { font-size: 15px; line-height: 22px; }
+.h-dropzone .bank-copy { font-size: 13px; }
+.h-dropzone.h-dragging { border-color: var(--brand-text); background: var(--brand-subtle); }
+.h-rag-categories { min-height: 312px; display: grid; align-content: start; gap: 12px; }
+.h-rag-categories ul, .h-log-user-picker ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.h-rag-categories li button, .h-log-user-picker li button { width: 100%; min-height: 40px; text-align: left; background: transparent;
+    color: var(--text-primary); border: 0; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.h-rag-categories li button { padding: 3px 0; }
+.h-rag-categories li button:is(:hover,[aria-pressed="true"]), .h-log-user-picker li button:is(:hover,[aria-pressed="true"]) { background: var(--brand-subtle); }
+.h-rag-filters { padding: 8px 24px; color: var(--text-secondary); font-size: 13px; }
+.h-rag-scroll { max-height: 414px; }
+.h-rag-table { min-width: 830px; }
+.h-rag-table :is(th,td):first-child { width: 31.75%; }
+.h-rag-table :is(th,td):last-child, .h-rag-table :is(th,td):nth-child(6), .h-rag-table :is(th,td):nth-child(3) { text-align: right; }
+.h-rag-table :is(td:nth-child(3),td:nth-child(4)) { white-space: nowrap; }
+.h-file { gap: 12px; overflow-wrap: anywhere; }
+.h-file strong { display: block; line-height: 22px; }
+.h-file small { display: block; font-size: 12px; }
+.h-upload-files { padding-left: 24px; margin-block: 0; overflow-wrap: anywhere; font-size: 14px; }
+.h-document-dialog { width: min(700px, calc(100% - 32px)); max-height: 82vh; margin: 8vh auto auto; overflow: auto; }
+.h-document-dialog h3 { font-size: 15px; margin: 0; }
+.h-chunks { margin: 0; padding: 0; list-style: none; }
+.h-chunks li { padding: 12px; background: var(--disabled-bg); border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.h-log-filters { gap: 12px; }
+.h-log-user-picker .h-date-popup { inset-inline: 0 auto; }
+.h-log-user-picker ul { max-height: 240px; overflow: auto; }
+.h-log-user-picker li button { padding: 6px 8px; }
+.h-log-user-picker li small { display: block; color: var(--text-secondary); }
+.h-live-label { margin-left: auto; color: var(--text-secondary); font-size: 13px; line-height: 20px; }
+.h-logs-scroll { max-height: 590px; }
+.h-logs { min-width: 900px; }
+.h-logs th:first-child { padding-left: 48px; }
+.h-logs td:first-child { padding: 6px 8px 6px 16px; }
+.h-logs td { padding-block: 11px; }
+.h-logs :is(td:nth-child(2),td:nth-child(5)) { white-space: nowrap; }
+.h-logs td:nth-child(5), .h-log-time { color: var(--text-secondary); }
+.h-log-time { gap: 8px; white-space: nowrap; }
+.h-log-time .bank-icon-button { width: 24px; height: 32px; }
+.h-log-time .bank-icon-button:disabled { opacity: .6; cursor: default; }
+.h-log-open, .h-log-detail { background: var(--disabled-bg); }
+.h-logs .h-log-detail td { padding: 16px 20px 20px 48px; }
+.h-log-detail pre { margin: 16px 0 0; padding: 16px; border-radius: 8px; background: #181714; color: var(--on-solid);
+    font-size: 13px; line-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.h-config-form { width: min(100%, 760px); }
+.h-config-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+@media (max-width: 1040px) {
+    .h-sidebar { width: 68px; padding: 12px; }
+    .h-sidebar a, .h-brand { justify-content: center; padding-inline: 0; }
+    .h-sidebar a span, .h-brand :is(strong,.bank-badge) { display: none; }
+}
+@media (max-width: 850px) {
+    .h-overview-charts, .h-overview-lower, .h-rag-tools { grid-template-columns: minmax(0, 1fr); }
+    .h-metrics, .h-rag-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .h-rag-metrics .h-metric:nth-child(3) { border-left: 0; }
+    .h-rag-metrics .h-metric:nth-child(n+3) { border-top: 1px solid var(--border-default); }
+}
+@media (max-width: 600px) {
+    .h-topbar, .section-h { padding-inline: 16px; }
+    .h-global-search, .h-admin-name { display: none; }
+    .h-top-actions { gap: 8px; }
+    .h-notification-panel { position: fixed; top: 60px; right: 16px; }
+    .h-date-filter, .h-live-label { margin-left: 0; }
+    .h-date-popup { right: auto; left: 0; }
+    .h-metrics { gap: 8px; }
+    .h-metrics .h-metric, .h-rag-metrics .h-metric, .h-chart-card, .h-health, .h-rag-categories { padding: 14px; }
+    .h-rag-metrics strong { font-size: 22px; }
+    .h-pager, .h-card-head { padding-inline: 12px; }
+    .h-user-dialog .bank-dialog-content { padding: 16px; }
+    .h-user-details > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+}

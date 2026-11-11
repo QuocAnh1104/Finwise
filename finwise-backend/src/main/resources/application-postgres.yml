@@ -1,0 +1,7 @@
+# PostgreSQL 16 + pgvector (docker compose up -d postgres). Dùng cùng profile dev: --spring.profiles.active=dev,postgres
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/finwise}
+    username: ${DB_USERNAME:finwise}
+    password: ${DB_PASSWORD:finwise}
+    driver-class-name: org.postgresql.Driver

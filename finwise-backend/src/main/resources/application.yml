@@ -1,0 +1,125 @@
+# Finwise Backend — cấu hình chung.
+# Bí mật (API key AI, khóa JWT, Plaid) đặt trong biến môi trường hoặc file .env cạnh thư mục chạy (không commit).
+spring:
+  application:
+    name: finwise-backend
+  config:
+    import: optional:file:.env[.properties]
+  profiles:
+    default: dev
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/finwise}
+    username: ${DB_USERNAME:finwise}
+    password: ${DB_PASSWORD:finwise}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Lược đồ do Flyway quản lý (db/migration)
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration,classpath:db/vendor/{vendor}
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+app:
+  # Địa chỉ FE: dùng để tạo link trong email và cho phép CORS
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:3000}
+  # Địa chỉ công khai của Backend (để tạo avatarUrl)
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:8080}
+  storage-dir: ${STORAGE_DIR:./storage}
+  jwt:
+    secret: ${JWT_SECRET:}
+    access-ttl-minutes: 15
+    refresh-ttl-days: 7
+    refresh-remember-ttl-days: 30
+    # false cho phép cookie refresh chạy trên http://localhost khi phát triển
+    cookie-secure: ${COOKIE_SECURE:true}
+  mail:
+    from: ${MAIL_FROM:Finwise <no-reply@finwise.app>}
+  admin:
+    email: ${ADMIN_EMAIL:admin@finwise.app}
+    password: ${ADMIN_PASSWORD:}
+  seed:
+    # Tạo người dùng mẫu "Nguyễn Minh Anh" + dữ liệu ngân hàng giả lập + kho tri thức mẫu khi DB trống
+    demo: ${SEED_DEMO:false}
+  plaid:
+    # sandbox | production = gọi Plaid thật; mock = dữ liệu giả lập VND (chỉ khi chọn rõ, hoặc thiếu PLAID_CLIENT_ID)
+    env: ${PLAID_ENV:sandbox}
+    client-id: ${PLAID_CLIENT_ID:}
+    secret: ${PLAID_SECRET:}
+    webhook-url: ${PLAID_WEBHOOK_URL:}
+    country-codes: ${PLAID_COUNTRY_CODES:US}
+    # Khóa AES-256 (base64, 32 byte) để mã hóa access_token Plaid. Trống → suy ra từ JWT_SECRET (chỉ dùng khi dev)
+    token-key: ${PLAID_TOKEN_KEY:}
+    # Plaid sandbox trả USD: quy đổi sang VND bằng tỷ giá cố định này (API_CONTRACT §14 điểm 3)
+    usd-to-vnd-rate: ${PLAID_USD_VND_RATE:25000}
+    verify-webhook: ${PLAID_VERIFY_WEBHOOK:true}
+  ai:
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:60}
+    hedge-after-ms: ${AI_HEDGE_AFTER_MS:4000}
+    fallback-model: ${AI_FALLBACK_MODEL:chib/deepseek-v4.1-flash}
+    # Danh sách model Admin được chọn ở ADM-21 (các model đã subscribe cho API key)
+    available-models: ${AI_AVAILABLE_MODELS:chib/gemini-3.8-flash,chib/deepseek-v4.1-flash,vgpt/gpt-6-sol}
+    chat:
+      base-url: ${AI_CHAT_BASE_URL:https://api.vilao.ai/v1}
+      api-key: ${VILAO_API_KEY:}
+      model: ${AI_CHAT_MODEL:chib/gemini-3.8-flash}
+    tasks:
+      router: ${AI_MODEL_ROUTER:}
+      extraction: ${AI_MODEL_EXTRACTION:}
+      answer: ${AI_MODEL_ANSWER:}
+      advice: ${AI_MODEL_ADVICE:}
+      judge: ${AI_MODEL_JUDGE:vgpt/gpt-6-sol}
+    embedding:
+      base-url: ${AI_EMBEDDING_BASE_URL:https://api.vilao.ai/v1}
+      api-key: ${AI_EMBEDDING_API_KEY:${VILAO_API_KEY:}}
+      model: ${AI_EMBEDDING_MODEL:dg/text-embedding-3-large}
+    stt:
+      base-url: ${AI_STT_BASE_URL:https://api.vilao.ai/v1}
+      api-key: ${AI_STT_API_KEY:${VILAO_API_KEY:}}
+      # Trống = chưa có model nhận dạng giọng nói; FE dùng Web Speech API (API_CONTRACT §14 điểm 11)
+      model: ${AI_STT_MODEL:}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+logging:
+  level:
+    org.hibernate.orm.deprecation: error

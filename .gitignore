@@ -1,0 +1,18 @@
+# Bí mật và dữ liệu cục bộ — KHÔNG commit
+.env
+.env.*.local
+finwise-backend/data/
+finwise-backend/storage/
+
+# Build / phụ thuộc
+target/
+node_modules/
+dist/
+dist-ssr/
+
+# Log và IDE
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
