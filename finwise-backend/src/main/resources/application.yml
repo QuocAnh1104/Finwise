@@ -49,6 +49,10 @@ spring:
     properties:
       mail.smtp.auth: true
       mail.smtp.starttls.enable: true
+      # Không treo vô hạn khi cổng SMTP bị chặn (ví dụ gói Free của Render)
+      mail.smtp.connectiontimeout: 15000
+      mail.smtp.timeout: 15000
+      mail.smtp.writetimeout: 15000
 
 server:
   port: ${PORT:8080}

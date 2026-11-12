@@ -59,6 +59,7 @@ public class MailService {
             helper.setSubject(subject);
             helper.setText(layout(subject, html), true);
             mail.send(message);
+            log.info("Đã gửi email \"{}\"", subject);
         } catch (Exception e) {
             log.warn("Gửi email thất bại: {}", e.getMessage());
         }
