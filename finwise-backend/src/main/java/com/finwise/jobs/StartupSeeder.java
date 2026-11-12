@@ -104,11 +104,15 @@ public class StartupSeeder implements ApplicationRunner {
             auth.createUser("Quản trị viên", adminEmail, adminPassword, true, "admin");
             log.info("Đã tạo tài khoản admin {}", adminEmail);
         }
+        if ((props.getSeed().isKnowledge() || props.getSeed().isDemo()) && documents.count() == 0) {
+            try {
+                seedKnowledge(users.findByEmail(adminEmail).map(User::getId).orElse(null));
+            } catch (Exception e) {
+                log.warn("Tạo kho tri thức mẫu thất bại: {}", e.getMessage(), e);
+            }
+        }
         if (props.getSeed().isDemo()) {
             try {
-                if (documents.count() == 0) {
-                    seedKnowledge(users.findByEmail(adminEmail).map(User::getId).orElse(null));
-                }
                 if (users.findByEmail(DEMO_EMAIL).isEmpty()) {
                     seedDemoUser();
                 }

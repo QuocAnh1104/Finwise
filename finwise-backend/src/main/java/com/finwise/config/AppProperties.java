@@ -54,6 +54,8 @@ public class AppProperties {
     @Setter
     public static class Seed {
         private boolean demo = false;
+        /** Kho tri thức RAG mẫu (nội dung hệ thống, không phải dữ liệu người dùng) — mặc định luôn tạo khi kho trống. */
+        private boolean knowledge = true;
     }
 
     @Getter

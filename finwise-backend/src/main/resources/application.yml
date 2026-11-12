@@ -76,6 +76,7 @@ app:
   seed:
     # Tạo người dùng mẫu "Nguyễn Minh Anh" + dữ liệu ngân hàng giả lập + kho tri thức mẫu khi DB trống
     demo: ${SEED_DEMO:false}
+    knowledge: ${SEED_KNOWLEDGE:true}
   plaid:
     # sandbox | production = gọi Plaid thật; mock = dữ liệu giả lập VND (chỉ khi chọn rõ, hoặc thiếu PLAID_CLIENT_ID)
     env: ${PLAID_ENV:sandbox}
