@@ -9,12 +9,25 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Gửi email tiếng Việt (xác thực, đặt lại mật khẩu, mã 2FA, cảnh báo). Chưa cấu hình SMTP:
  * ở profile dev thư được in ra log để thử nghiệm; profile khác chỉ ghi cảnh báo, không in nội dung.
+ * Có BREVO_API_KEY → gửi qua API HTTPS của Brevo thay cho SMTP (dùng khi nhà cung cấp hosting chặn cổng SMTP,
+ * ví dụ gói Free của Render chặn 25/465/587).
  */
 @Slf4j
 @Service
@@ -33,15 +46,24 @@ public class MailService {
         this.dev = Arrays.asList(env.getActiveProfiles()).contains("dev");
         String host = env.getProperty("spring.mail.host", "");
         this.smtpConfigured = !host.isBlank();
+        this.brevoKey = env.getProperty("BREVO_API_KEY", "").trim();
     }
 
     private final boolean smtpConfigured;
+    private final String brevoKey;
+    private static final ObjectMapper JSON = new ObjectMapper();
+    private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
+    private static final Pattern FROM = Pattern.compile("^\s*(.*?)\s*<([^>]+)>\s*$");
 
     public void send(String to, String subject, String html) {
         executor.submit(() -> deliver(to, subject, html));
     }
 
     private void deliver(String to, String subject, String html) {
+        if (!brevoKey.isEmpty()) {
+            deliverBrevo(to, subject, html);
+            return;
+        }
         JavaMailSender mail = smtpConfigured ? sender.getIfAvailable() : null;
         if (mail == null) {
             if (dev) {
@@ -62,6 +84,36 @@ public class MailService {
             log.info("Đã gửi email \"{}\"", subject);
         } catch (Exception e) {
             log.warn("Gửi email thất bại: {}", e.getMessage());
+        }
+    }
+
+    private void deliverBrevo(String to, String subject, String html) {
+        try {
+            String from = props.getMail().getFrom();
+            Matcher m = FROM.matcher(from);
+            Map<String, Object> sender = m.matches()
+                    ? Map.of("name", m.group(1).isEmpty() ? "Finwise" : m.group(1), "email", m.group(2).trim())
+                    : Map.of("name", "Finwise", "email", from.trim());
+            String body = JSON.writeValueAsString(Map.of(
+                    "sender", sender,
+                    "to", List.of(Map.of("email", to)),
+                    "subject", subject,
+                    "htmlContent", layout(subject, html)));
+            HttpRequest req = HttpRequest.newBuilder(URI.create("https://api.brevo.com/v3/smtp/email"))
+                    .timeout(Duration.ofSeconds(20))
+                    .header("api-key", brevoKey)
+                    .header("Content-Type", "application/json")
+                    .header("Accept", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(body))
+                    .build();
+            HttpResponse<String> res = HTTP.send(req, HttpResponse.BodyHandlers.ofString());
+            if (res.statusCode() / 100 == 2) {
+                log.info("Đã gửi email \"{}\" qua Brevo", subject);
+            } else {
+                log.warn("Brevo từ chối email \"{}\": HTTP {} {}", subject, res.statusCode(), res.body());
+            }
+        } catch (Exception e) {
+            log.warn("Gửi email qua Brevo thất bại: {}", e.getMessage());
         }
     }
 
